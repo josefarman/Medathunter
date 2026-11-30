@@ -436,9 +436,47 @@ footer { background: #090D14; border-top: 1px solid var(--border); padding: 64px
 }
 .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
+/* ---- Passwortschranke ----------------------------------------------------
+   Standardmaessig sichtbar, damit die Seite auch ohne JavaScript verdeckt
+   bleibt und beim Laden nichts aufblitzt. Erst das Skript nimmt sie weg. */
+#tor { position: fixed; inset: 0; z-index: 9999; background: var(--navy);
+       display: flex; align-items: center; justify-content: center; padding: 24px; }
+#tor[hidden] { display: none; }
+.tor-box { width: 100%; max-width: 380px; text-align: center; }
+.tor-mark { margin-bottom: 26px; }
+.tor-titel { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 700; margin-bottom: 10px; }
+.tor-text { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 26px; }
+.tor-feld { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.05); color: var(--cream); font-family: 'Outfit', sans-serif;
+            font-size: 16px; text-align: center; letter-spacing: 1px; }
+.tor-feld:focus { outline: none; border-color: var(--gold); }
+.tor-knopf { width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 10px;
+             background: var(--gold); color: var(--navy); font-family: 'Outfit', sans-serif;
+             font-size: 15px; font-weight: 600; cursor: pointer; }
+.tor-fehler { margin-top: 14px; font-size: 13px; color: #E07A6B; min-height: 18px; }
+.tor-recht { margin-top: 28px; font-size: 12px; color: var(--muted); }
+.tor-recht a { color: var(--muted); margin: 0 6px; }
 </style>
 </head>
 <body>
+
+<!-- Passwortschranke: liegt vor dem Inhalt, damit nichts aufblitzt -->
+<div id="tor">
+  <div class="tor-box">
+    <div class="tor-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30" class="nav-mark" role="img" aria-label="MedAT-Hunter"><circle cx="32" cy="32" r="22" fill="none" stroke="#C9A84C" stroke-width="2.2"/><path d="M32 7.5 v5 M32 51.5 v5 M7.5 32 h5 M51.5 32 h5" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round"/><path d="M32 19 V45" stroke="#F0EDE8" stroke-width="2.7" stroke-linecap="round"/><path d="M26.5 43.5 C26.5 40.2 37.5 40.2 37.5 36.9 C37.5 33.6 26.5 33.6 26.5 30.3 C26.5 27 37.5 27 37.5 23.7 C37.5 21 34.2 19.8 31.6 21.2" fill="none" stroke="#F0EDE8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.9" cy="20.6" r="1.5" fill="#F0EDE8"/><path d="M32 28.75 V35.25 M28.75 32 H35.25" stroke="#C0392B" stroke-width="1.2" stroke-linecap="butt"/></svg></div>
+    <div class="tor-titel">Noch nicht offen</div>
+    <p class="tor-text">Diese Seite ist gerade nur für geladene Gäste. Mit Zugangswort kommst du rein.</p>
+    <form id="torForm" autocomplete="off">
+      <label class="sr-only" for="torFeld">Zugangswort</label>
+      <input type="password" id="torFeld" class="tor-feld" placeholder="Zugangswort" autocomplete="current-password" required>
+      <button type="submit" class="tor-knopf">Weiter &rarr;</button>
+      <p class="tor-fehler" id="torFehler" role="status" aria-live="polite"></p>
+    </form>
+    <p class="tor-recht">
+      <a href="/impressum">Impressum</a>&middot;<a href="/datenschutz">Datenschutz</a>
+    </p>
+  </div>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -1048,6 +1086,45 @@ document.querySelectorAll('.nav-links a, nav .nav-cta').forEach(a =>
     document.querySelector('.nav-hamburger').setAttribute('aria-expanded', 'false');
   })
 );
+// ---- Passwortschranke -----------------------------------------------------
+// Das Wort steht nicht im Quelltext, sondern nur seine Pruefsumme. Das haelt
+// neugierige Blicke ab - es ist aber KEIN Schutz: der Seiteninhalt wird
+// mitgeladen und laesst sich mit den Entwicklerwerkzeugen lesen.
+const TOR_PRUEFSUMME = 'f9973ca55f3b36c734636ca5d428299d5bd2f3233329835e51f723b2bb5b53d0';
+const TOR_SCHLUESSEL = 'mh-zugang';
+
+function torMerken(wert) {
+  try { localStorage.setItem(TOR_SCHLUESSEL, wert); } catch { /* privates Fenster */ }
+}
+function torGemerkt() {
+  try { return localStorage.getItem(TOR_SCHLUESSEL) === TOR_PRUEFSUMME; } catch { return false; }
+}
+async function torPruefsumme(text) {
+  const roh = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(roh)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function torOeffnen() {
+  const tor = document.getElementById('tor');
+  if (tor) tor.hidden = true;
+  document.documentElement.style.overflow = '';
+}
+
+(function () {
+  const tor = document.getElementById('tor');
+  if (!tor) return;
+  if (torGemerkt()) { torOeffnen(); return; }
+  document.documentElement.style.overflow = 'hidden';
+  document.getElementById('torForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const feld = document.getElementById('torFeld');
+    const fehler = document.getElementById('torFehler');
+    const summe = await torPruefsumme(feld.value.trim());
+    if (summe === TOR_PRUEFSUMME) { torMerken(summe); torOeffnen(); }
+    else { fehler.textContent = 'Das Wort stimmt nicht.'; feld.value = ''; feld.focus(); }
+  });
+  document.getElementById('torFeld').focus();
+})();
+
 </script>
 </body>
 </html>
