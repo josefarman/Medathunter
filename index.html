@@ -890,7 +890,7 @@ footer { background: #090D14; border-top: 1px solid var(--border); padding: 64px
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 MedAT-Hunter · medathunter.at · Alle Rechte vorbehalten</p>
+      <p>© <span class="jahr">2026</span> MedAT-Hunter · medathunter.at · Alle Rechte vorbehalten</p>
       <p>Nachhilfe & Mentoring · Wien, Österreich</p>
     </div>
   </div>
@@ -1124,6 +1124,10 @@ function torOeffnen() {
   });
   document.getElementById('torFeld').focus();
 })();
+
+
+// Jahreszahl in der Fusszeile, damit sie zum Jahreswechsel nicht veraltet.
+document.querySelectorAll('.jahr').forEach(e => e.textContent = new Date().getFullYear());
 
 </script>
 </body>
