@@ -237,12 +237,18 @@ footer a { color: var(--gold); text-decoration: none; margin: 0 8px; }
 
 <footer>
   <p>
-    © 2026 MedAT-Hunter · medathunter.at
+    © <span class="jahr">2026</span> MedAT-Hunter · medathunter.at
     <a href="/">Startseite</a>
     <a href="/impressum">Impressum</a>
     <a href="/datenschutz">Datenschutz</a>
   </p>
 </footer>
 
+<script>
+// Jahreszahl in der Fusszeile. Die 2026 im HTML bleibt als Rueckfall
+// stehen, falls kein JavaScript laeuft - dann steht dort eine alte
+// Zahl statt gar keiner.
+document.querySelectorAll('.jahr').forEach(e => e.textContent = new Date().getFullYear());
+</script>
 </body>
 </html>
