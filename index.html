@@ -365,6 +365,12 @@ section { padding: 100px 24px; }
 .about-bullets { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
 .about-bullets li { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; }
 .about-bullets li::before { content: '✦'; color: var(--gold); font-size: 11px; flex-shrink: 0; }
+/* Die Bewertungszeile traegt die Sterne als eigenes Zeichen - der Rhombus
+   davor waere ein zweiter Marker in derselben Zeile. */
+.about-bullets li.bewertung::before { content: none; }
+.about-bullets .sterne { color: var(--gold); font-size: 13px; letter-spacing: 1px; flex-shrink: 0; }
+.about-bullets a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.45); transition: color 0.2s, border-color 0.2s; }
+.about-bullets a:hover { color: var(--gold); border-color: var(--gold); }
 
 /* FAQ */
 #faq { background: var(--navy); }
@@ -756,6 +762,11 @@ footer { background: #090D14; border-top: 1px solid var(--border); padding: 64px
           <li>Medizinstudent MedUni Wien – kennt den Test von innen</li>
           <li>Wählt jeden Mentor persönlich aus und schult ihn ein</li>
           <li>Eigene Lernmaterialien direkt aus dem Studium</li>
+          <li class="bewertung">
+            <span class="sterne" aria-hidden="true">★★★★★</span>
+            <a href="https://www.superprof.at/medizinstudent-bietet-medat-betreuung-bms-auf-verstandnis-lernstruktur-kff-taktik-deinen-studienplatz.html"
+               target="_blank" rel="noopener">5,0 aus 4 Bewertungen auf Superprof</a>
+          </li>
         </ul>
       </div>
     </div>
