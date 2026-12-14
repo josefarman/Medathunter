@@ -136,6 +136,10 @@ Erklärungen nach § 10 FAGG, die der Kunde aktiv bestätigen muss. Beides
 nicht kürzen: Die Belehrung muss den Kunden auf einem dauerhaften
 Datenträger erreichen, ein Link genügt dafür nicht.
 
+Sie hat zwei Fassungen des Einstiegs. Ein Grossteil der Zielgruppe ist
+noch nicht 18 und damit nur beschränkt geschäftsfähig — bei diesen geht
+die Mail an einen Erziehungsberechtigten, nicht an den Schüler.
+
 ## Offene Punkte
 
 - KFF-Test inhaltlich korrekturlesen
