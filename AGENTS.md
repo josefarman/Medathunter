@@ -76,9 +76,9 @@ FAGG. **Nicht umformulieren, nicht kürzen, nicht auf "du" umstellen.**
 Die Rechtssicherheit hängt daran, dass es das unveränderte Muster ist.
 Der Rest der Seite duzt, die Belehrung siezt — das ist kein Versehen.
 
-Die Lücke `[Telefonnummer eintragen]` ist ebenfalls Absicht. § 4 Abs. 1
-Z 2 FAGG verlangt eine Telefonnummer; es gibt noch keine. Nichts
-erfinden und die Angabe nicht stillschweigend weglassen.
+Die Belehrung nennt bewusst **keine Telefonnummer**, obwohl § 4 Abs. 1
+Z 2 FAGG eine verlangt. Das ist eine Entscheidung des Betreibers, kein
+Versehen — keine erfinden.
 
 ### Formular-Ziele nicht anfassen
 
@@ -125,12 +125,18 @@ node pruefen.js && node bauen.js && node rendern.js
 mehrdeutig ist oder die Zeitangaben nicht zur Summe der Untertests
 passen. Beides ist schon vorgekommen.
 
+## intern/
+
+Vorlagen für den Geschäftsablauf, nicht Teil der Website. In
+`robots.txt` gesperrt.
+
+`buchungsbestaetigung.md` ist die E-Mail, die nach einer Zusage
+rausgeht. Sie enthält die Widerrufsbelehrung im Volltext und die zwei
+Erklärungen nach § 10 FAGG, die der Kunde aktiv bestätigen muss. Beides
+nicht kürzen: Die Belehrung muss den Kunden auf einem dauerhaften
+Datenträger erreichen, ein Link genügt dafür nicht.
+
 ## Offene Punkte
 
-- Telefonnummer für `widerruf.html` und `impressum.html`
-- Buchungsbestätigung mit den zwei Erklärungen nach § 10 FAGG
-  (ausdrückliches Verlangen nach vorzeitigem Beginn; Kenntnisnahme des
-  Rechtsverlusts bei vollständiger Erfüllung) — gehört in den Ablauf,
-  nicht auf die Website
 - KFF-Test inhaltlich korrekturlesen
 - Passwortschranke entfernen, wenn die Seite öffentlich werden soll
