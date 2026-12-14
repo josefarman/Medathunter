@@ -6,4 +6,7 @@ Allow: /
 Disallow: /kff-trainingstest.pdf
 Disallow: /kff-quelle/
 
+# Interne Vorlagen, gehoeren nicht in die Suche.
+Disallow: /intern/
+
 Sitemap: https://medathunter.at/sitemap.xml
